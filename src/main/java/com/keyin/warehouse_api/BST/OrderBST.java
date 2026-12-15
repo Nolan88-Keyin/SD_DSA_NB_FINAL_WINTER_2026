@@ -3,16 +3,16 @@ package com.keyin.warehouse_api.BST;
 import com.keyin.warehouse_api.model.Order;
 
 public class OrderBST {
-    TreeNode root;
+    OrderNode root;
 
     // TODO: Fix insertion logic
     public void insert(Order order) {
         root = insertRecursive(root, order);
     }
 
-    private TreeNode insertRecursive(TreeNode current, Order order) {
+    private OrderNode insertRecursive(OrderNode current, Order order) {
         if (current == null) {
-            return new TreeNode(order);
+            return new OrderNode(order);
         }
 
         // TODO: Fix the comparisons and handle duplicate priority levels.
@@ -28,7 +28,7 @@ public class OrderBST {
     }
 
     // TODO: Implement inorder traversal
-    public void inorder(TreeNode node) {
+    public void inorder(OrderNode node) {
         if (node == null) return;
 
         System.out.println(node.data.getPriorityLevel());
@@ -36,7 +36,7 @@ public class OrderBST {
 
     // TODO: Fix highest priority logic
     public Order findHighest() {
-        TreeNode current = root;
+        OrderNode current = root;
 
         while (current.left != null) {
             current = current.left;
