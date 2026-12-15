@@ -1,6 +1,6 @@
-package service;
+package com.keyin.warehouse_api.service;
 
-import model.Product;
+import com.keyin.warehouse_api.model.Product;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;

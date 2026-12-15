@@ -1,12 +1,12 @@
-package controller;
+package com.keyin.warehouse_api.controller;
 
-import model.Product;
+import com.keyin.warehouse_api.model.Product;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import service.ProductService;
+import com.keyin.warehouse_api.service.ProductService;
 
 import java.util.List;
 

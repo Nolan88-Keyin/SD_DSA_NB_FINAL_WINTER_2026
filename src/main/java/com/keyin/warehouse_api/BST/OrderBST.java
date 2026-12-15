@@ -1,6 +1,6 @@
-package BST;
+package com.keyin.warehouse_api.BST;
 
-import model.Order;
+import com.keyin.warehouse_api.model.Order;
 
 public class OrderBST {
     TreeNode root;
