@@ -37,7 +37,7 @@ public class OrderController {
                 .body(OrderResponse.from(orderService.createOrder(customerId, request.toOrder())));
     }
 
-    @GetMapping("/priority")
+    @GetMapping({"/priority", "/priority/inorder"})
     public List<Integer> getPriorities() {
         return orderService.getPriorityInorder();
     }
