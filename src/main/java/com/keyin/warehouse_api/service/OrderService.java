@@ -106,22 +106,31 @@ public class OrderService {
     }
 
     public Order getHighestPriority() {
+        Long orderId;
         synchronized (orderBST) {
             Order highest = orderBST.findHighest();
             if (highest == null) {
                 throw new ResourceNotFoundException("No orders exist in the priority tree.");
             }
-            return highest;
+            orderId = highest.getId();
         }
+        return findPriorityOrder(orderId);
     }
 
     public Order getLowestPriority() {
+        Long orderId;
         synchronized (orderBST) {
             Order lowest = orderBST.findLowest();
             if (lowest == null) {
                 throw new ResourceNotFoundException("No orders exist in the priority tree.");
             }
-            return lowest;
+            orderId = lowest.getId();
         }
+        return findPriorityOrder(orderId);
+    }
+
+    private Order findPriorityOrder(Long orderId) {
+        return orderRepository.findById(orderId)
+                .orElseThrow(() -> new ResourceNotFoundException("Order not found with ID: " + orderId));
     }
 }
