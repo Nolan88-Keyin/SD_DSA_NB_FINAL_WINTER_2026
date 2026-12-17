@@ -1,6 +1,5 @@
-package com.keyin.warehouse_api.BST;
+package com.keyin.warehouse_api.bst;
 
-import com.keyin.warehouse_api.BST.OrderNode;
 import com.keyin.warehouse_api.model.Order;
 
 import java.util.ArrayList;
